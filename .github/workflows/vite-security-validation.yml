@@ -21,7 +21,7 @@ jobs:
           node-version: '24'
       - name: Generate security lockfile
         run: |
-          npm pkg set 'overrides.minimatch=11.0.8' 'overrides.tar=8.0.5'
+          npm pkg set 'overrides.minimatch=^11.0.10' 'overrides.tar=8.0.5'
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           sed 's/^/MIGRATION_MANIFEST|/' package.json
           sed 's/^/MIGRATION_LOCK|/' package-lock.json
